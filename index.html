@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090d"><meta name="description" content="Weekflow — construis ta constance, un jour à la fois.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<title>Weekflow — Consistency OS</title>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">W</span><span>weekflow<span class="brand-dot">.</span><small>CONSISTENCY OS</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-view="overview"><span>◫</span> Overview</button>
+    <button class="nav" data-view="habits"><span>▦</span> Habit matrix</button>
+    <button class="nav" data-view="planner"><span>◷</span> Planner</button>
+    <div class="side-label second">PERSONAL</div>
+    <button class="nav" data-view="insights"><span>⌁</span> Insights</button>
+    <div class="side-bottom"><div class="avatar">W</div><div><b>My workspace</b><small>Local profile</small></div><span class="status"></span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="mobile-brand">weekflow<span>.</span></div><div class="breadcrumb">WORKSPACE <i>/</i> <b id="crumb">OVERVIEW</b></div><div class="top-actions"><span class="live-dot"></span><span>Saved locally</span><button class="circle-btn" id="theme-btn" title="Changer le thème">◐</button></div></header>
+    <section class="view active" id="overview-view">
+      <div class="page-head"><div><p class="eyebrow">YOUR PERSONAL SYSTEM</p><h1>Overview<span>.</span></h1><p class="sub">Small actions. Compounded every day.</p></div><div class="date-pill" id="today-label"></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Today's completion</span><span class="stat-icon">◉</span></div><div class="stat-value" id="today-pct">0<small>%</small></div><div class="mini-track"><i id="today-bar"></i></div><div class="stat-foot" id="today-caption">0 of 0 habits completed</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Current streak</span><span class="stat-icon">↗</span></div><div class="stat-value" id="streak-value">0<small> days</small></div><div class="stat-foot">Keep showing up.</div></article>
+        <article class="stat-card"><div class="stat-top"><span>This month</span><span class="stat-icon">▦</span></div><div class="stat-value" id="month-pct">0<small>%</small></div><div class="stat-foot" id="month-caption">Monthly consistency</div></article>
+      </div>
+      <div class="section-row"><div><p class="eyebrow">DAILY SYSTEM</p><h2>Today's habits</h2></div><button class="text-btn" data-goto="habits">View matrix ↗</button></div>
+      <div class="panel today-panel"><div id="today-habits" class="today-list"></div><div class="panel-bottom"><span id="today-summary">Your next action is waiting.</span><button class="primary-btn" data-goto="habits">Manage habits <b>↗</b></button></div></div>
+      <div class="section-row"><div><p class="eyebrow">CONSISTENCY</p><h2>Last 14 days</h2></div><span class="muted small">Daily completion</span></div>
+      <div class="panel chart-panel"><div class="chart-legend"><span><i></i> Completion rate</span><b id="chart-average">0% average</b></div><div id="trend-chart" class="trend-chart"></div></div>
+    </section>
+    <section class="view" id="habits-view">
+      <div class="page-head"><div><p class="eyebrow">BUILD YOUR ROUTINE</p><h1>Habit matrix<span>.</span></h1><p class="sub">Track the actions that move you forward.</p></div><button class="primary-btn add-habit-open" id="add-habit">＋ Add habit</button></div>
+      <div class="matrix-toolbar"><div class="month-switch"><button class="circle-btn" id="prev-month">‹</button><b id="month-title"></b><button class="circle-btn" id="next-month">›</button></div><div class="legend"><span><i class="legend-done"></i> Completed</span><span><i class="legend-empty"></i> Missed / empty</span></div></div>
+      <div class="panel matrix-panel"><div class="matrix-scroll"><table class="matrix" id="matrix"></table></div><div class="matrix-foot"><span id="matrix-count">0 habits</span><span>Tap a square to update your day</span></div></div>
+      <div class="section-row"><div><p class="eyebrow">MONTHLY OVERVIEW</p><h2>Consistency trend</h2></div><span class="muted small" id="trend-month-label"></span></div>
+      <div class="panel chart-panel"><div class="chart-legend"><span><i></i> Daily completion</span><b id="matrix-average">0% average</b></div><div id="month-chart" class="trend-chart"></div></div>
+    </section>
+    <section class="view" id="planner-view">
+      <div class="page-head"><div><p class="eyebrow">MAKE IT HAPPEN</p><h1>Planner<span>.</span></h1><p class="sub">A clear plan for the things that matter.</p></div><div class="date-pill" id="planner-date"></div></div>
+      <div class="panel planner-panel"><div class="planner-head"><div><p class="eyebrow">YOUR TASKS</p><h2 id="planner-day-title">Today</h2></div><div class="week-nav"><button class="circle-btn" id="prev-day">‹</button><button class="circle-btn" id="next-day">›</button></div></div><form id="task-form" class="task-form"><input id="task-input" maxlength="100" placeholder="Add a task…" required><button class="primary-btn">＋ Add task</button></form><div id="task-list" class="task-list"></div></div>
+    </section>
+    <section class="view" id="insights-view">
+      <div class="page-head"><div><p class="eyebrow">ZOOM OUT</p><h1>Insights<span>.</span></h1><p class="sub">Progress is built in the details.</p></div></div>
+      <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>Best habit</span><span class="stat-icon">✦</span></div><div class="insight-value" id="best-habit">—</div><div class="stat-foot">Highest completion this month</div></article><article class="stat-card"><div class="stat-top"><span>Total check-ins</span><span class="stat-icon">✓</span></div><div class="stat-value" id="total-checkins">0</div><div class="stat-foot">Completed habit days this month</div></article><article class="stat-card"><div class="stat-top"><span>Active habits</span><span class="stat-icon">◎</span></div><div class="stat-value" id="active-habits">0</div><div class="stat-foot">Habits in your system</div></article></div>
+      <div class="section-row"><div><p class="eyebrow">BY THE NUMBERS</p><h2>Habit breakdown</h2></div></div><div class="panel breakdown" id="breakdown"></div>
+    </section>
+    <footer>WEEKFLOW <span>·</span> SHOW UP FOR YOURSELF.</footer>
+  </main>
+</div>
+<div class="modal-backdrop" id="modal" hidden><form class="modal" id="habit-form"><button type="button" class="modal-close" id="close-modal">×</button><p class="eyebrow">CUSTOMIZE YOUR SYSTEM</p><h2 id="modal-title">Add a habit</h2><label>Habit name<input id="habit-name" maxlength="38" placeholder="e.g. Read 10 pages" required></label><label>Icon<select id="habit-icon"><option>✦</option><option>◉</option><option>↗</option><option>⌁</option><option>♡</option><option>▣</option><option>☼</option><option>⚡</option><option>♧</option><option>✧</option></select></label><div class="modal-actions"><button type="button" class="ghost-btn" id="cancel-modal">Cancel</button><button class="primary-btn">Save habit</button></div></form></div>
+<script src="app.js"></script>
+</body></html>
